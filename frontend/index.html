@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kachao - Multi-Agent AI Orchestrator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🤖 Kachao</h1>
+                <p>Multi-Agent AI Orchestrator</p>
+            </div>
+            <div class="status-indicator" id="status">Connecting...</div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="main-layout">
+            <!-- Sidebar: Agents Management -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>📋 Agents</h3>
+                    <div id="agents-list" class="agents-list"></div>
+                    
+                    <button class="btn btn-primary" onclick="showAddAgentModal()">+ Add Agent</button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>⚙️ System</h3>
+                    <button class="btn btn-secondary" onclick="refreshStatus()">Refresh Status</button>
+                    <button class="btn btn-secondary" onclick="clearAllLogs()">Clear Logs</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="content">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('chat')">💬 Chat</button>
+                    <button class="tab-btn" onclick="switchTab('planning')">📊 Planning</button>
+                    <button class="tab-btn" onclick="switchTab('logs')">📝 Logs</button>
+                    <button class="tab-btn" onclick="switchTab('dashboard')">📈 Dashboard</button>
+                </div>
+
+                <!-- Chat Tab -->
+                <div id="chat-tab" class="tab-content active">
+                    <div class="chat-container">
+                        <div id="chat-messages" class="chat-messages"></div>
+                        
+                        <div class="chat-input-area">
+                            <select id="agent-select" class="agent-select">
+                                <option value="broadcast">📢 Broadcast to All</option>
+                            </select>
+                            
+                            <div class="input-group">
+                                <textarea id="message-input" 
+                                         placeholder="Type your message here..."
+                                         rows="3"></textarea>
+                                <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Planning Tab -->
+                <div id="planning-tab" class="tab-content">
+                    <div class="planning-container">
+                        <h3>Create Execution Plan</h3>
+                        
+                        <div class="form-group">
+                            <label>Task Description</label>
+                            <textarea id="plan-task" 
+                                     placeholder="Describe your task..." 
+                                     rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Strategy</label>
+                            <select id="plan-strategy">
+                                <option value="adaptive">Adaptive (Auto-choose)</option>
+                                <option value="sequential">Sequential</option>
+                                <option value="parallel">Parallel</option>
+                                <option value="hierarchical">Hierarchical</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="createPlan()">Create Plan</button>
+                        <button class="btn btn-secondary" onclick="executePlan()">Execute Plan</button>
+                    </div>
+
+                    <div id="plan-output" class="plan-output"></div>
+                </div>
+
+                <!-- Logs Tab -->
+                <div id="logs-tab" class="tab-content">
+                    <div class="logs-container">
+                        <h3>Conversation Logs</h3>
+                        <select id="log-agent-filter" onchange="filterLogs()">
+                            <option value="all">All Agents</option>
+                        </select>
+                        <div id="logs-list" class="logs-list"></div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="tab-content">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h4>Active Agents</h4>
+                            <p id="agents-count" class="big-number">0</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h4>Total Messages</h4>
+                            <p id="messages-count" class="big-number">0</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h4>Errors</h4>
+                            <p id="errors-count" class="big-number">0</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h4>Uptime</h4>
+                            <p id="uptime" class="big-number">--</p>
+                        </div>
+                    </div>
+                    <div id="agents-status" class="agents-status"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="add-agent-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('add-agent-modal')">&times;</span>
+            <h3>Add New Agent</h3>
+            
+            <div class="form-group">
+                <label>Agent Type</label>
+                <select id="new-agent-type">
+                    <option value="claude">Claude (Anthropic)</option>
+                    <option value="grok">Grok (xAI)</option>
+                    <option value="gpt">GPT (OpenAI)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>API Key (optional)</label>
+                <input type="password" id="new-agent-api-key" placeholder="Leave empty to use .env">
+            </div>
+
+            <button class="btn btn-primary" onclick="addAgent()">Register Agent</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
